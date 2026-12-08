@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brian Galvez — Zoho CRM &amp; Deluge Developer | Full Stack</title>
+  <meta name="description" content="Zoho CRM & Deluge Developer con base Full Stack: Blueprints, funciones Deluge, integraciones API, Zoho Sign y software a medida con React y Node.js. San Luis, Argentina — remoto, híbrido o presencial."
+        data-en="Zoho CRM & Deluge Developer with a Full Stack background: Blueprints, Deluge functions, API integrations, Zoho Sign and custom software with React and Node.js. San Luis, Argentina — remote, hybrid or on-site.">
+  <meta name="theme-color" content="#f3eee2">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Brian Galvez — Zoho CRM & Deluge Developer | Full Stack">
+  <meta property="og:description" content="Blueprints, Deluge, integraciones API y Zoho Sign — más software a medida con React, Next.js y Node.js.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    // tema antes del primer render, para evitar el parpadeo
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+</head>
+<body>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<!-- barra superior: solo en celular -->
+<div class="topbar">
+  <a class="brand" href="#inicio" aria-label="Brian Galvez — inicio" data-en-aria="Brian Galvez — home">
+    <span class="mark">BG</span>
+    <span class="brand-name">Brian Galvez</span>
+  </a>
+  <button class="icon-btn" id="menu-btn" type="button" aria-label="Menú" data-en-aria="Menu" aria-expanded="false" aria-controls="rail"><svg><use href="#i-menu"/></svg></button>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<!-- menú lateral -->
+<header class="rail" id="rail">
+  <a class="brand" href="#inicio" aria-label="Brian Galvez — inicio" data-en-aria="Brian Galvez — home">
+    <span class="mark">BG</span>
+    <span>
+      <span class="brand-name">Brian Galvez</span>
+      <span class="brand-role">Zoho CRM · Deluge · Full Stack</span>
+    </span>
+  </a>
+
+  <nav aria-label="Principal" data-en-aria="Main">
+    <ol id="nav-links">
+      <li><a class="nl" href="#zoho"><span class="n">01</span><span>Zoho</span></a></li>
+      <li><a class="nl" href="#sobre-mi"><span class="n">02</span><span data-en="About">Sobre mí</span></a></li>
+      <li><a class="nl" href="#servicios"><span class="n">03</span><span data-en="Services">Servicios</span></a></li>
+      <li><a class="nl" href="#proyectos"><span class="n">04</span><span data-en="Projects">Proyectos</span></a></li>
+      <li><a class="nl" href="#stack"><span class="n">05</span><span>Stack</span></a></li>
+      <li><a class="nl" href="#experiencia"><span class="n">06</span><span data-en="Experience">Experiencia</span></a></li>
+      <li><a class="nl" href="#contacto"><span class="n">07</span><span data-en="Contact">Contacto</span></a></li>
+    </ol>
+  </nav>
+
+  <div class="rail-foot">
+    <div class="status"><i></i><span data-en="Open to work · remote, hybrid or on-site">Abierto a trabajo · remoto, híbrido o presencial</span></div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Cambiar tema" data-en-aria="Toggle theme"><svg><use href="#i-theme"/></svg></button>
+    </div>
+    <a class="btn btn-ink" href="#contacto" data-en="Let's talk">Hablemos</a>
+  </div>
+</header>
+
+<div class="page">
+<main>
+
+  <!-- HERO -->
+  <section class="sec hero" id="inicio">
+    <div class="wrap">
+      <p class="eyebrow">Zoho CRM &amp; Deluge Developer · Full Stack</p>
+      <div class="hero-grid">
+        <div>
+          <h1 data-en="I automate your business in <span class='hl'>Zoho CRM</span> and build what the CRM doesn't cover.">Automatizo tu negocio en <span class="hl">Zoho CRM</span> y construyo lo que el CRM no cubre.</h1>
+          <p class="lead" data-en="I'm Brian, a Zoho CRM &amp; Deluge Developer with a Full Stack background. I design Blueprints, Deluge functions, API integrations and e-signature flows — and build with React, Next.js and Node.js everything your process needs around the CRM.">
+            Soy Brian, Zoho CRM &amp; Deluge Developer con base Full Stack. Diseño Blueprints, funciones en Deluge, integraciones por API y firma digital — y desarrollo con React, Next.js y Node.js todo lo que tu proceso necesita alrededor del CRM.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-solid" href="#proyectos"><span data-en="See projects">Ver proyectos</span> <svg><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-line" href="#contacto" data-en="Tell me your case">Contame tu caso</a>
+          </div>
+          <ul class="proof">
+            <li data-en="Clear quote, no fine print">Presupuesto claro, sin letra chica</li>
+            <li data-en="You talk to whoever builds it">Hablás con quien lo construye</li>
+            <li data-en="Delivered working, with support">Entrega funcionando y con soporte</li>
+          </ul>
+        </div>
+
+        <aside class="id" aria-label="Resumen / Summary">
+          <div class="id-photo">BG<img src="assets/photo.jpg" alt="Brian Galvez" onerror="this.remove()"></div>
+          <h3>Brian Galvez</h3>
+          <p class="role">Zoho CRM · Deluge · Full Stack</p>
+          <dl>
+            <div><dt data-en="Location">Ubicación</dt><dd>Merlo, San Luis · Argentina</dd></div>
+            <div><dt data-en="Experience">Experiencia</dt><dd data-en="2+ years building real products">2+ años construyendo productos reales</dd></div>
+            <div><dt data-en="Availability">Disponibilidad</dt><dd data-en="Remote · Hybrid · On-site">Remoto · Híbrido · Presencial</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <figure class="pipeline reveal" aria-label="Un proceso comercial, etapa por etapa" data-en-aria="A sales process, stage by stage">
+        <figcaption>
+          <span data-en="A sales process, stage by stage">Un proceso comercial, etapa por etapa</span>
+          <span data-en="each stage with its own rules">cada etapa con sus reglas</span>
+        </figcaption>
+        <ol>
+          <li><span class="node">1</span><b>Lead</b><small data-en="capture">captación</small></li>
+          <li><span class="node">2</span><b data-en="Qualification">Calificación</b><small data-en="rules &amp; validations">reglas y validaciones</small></li>
+          <li><span class="node">3</span><b data-en="Proposal">Propuesta</b><small data-en="automatic follow-up">seguimiento automático</small></li>
+          <li><span class="node">4</span><b data-en="Contract">Contrato</b><small data-en="e-signature">firma digital</small></li>
+          <li><span class="node">5</span><b data-en="Client">Cliente</b><small data-en="operations &amp; support">operación y soporte</small></li>
+        </ol>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 01 ZOHO -->
+  <section class="sec" id="zoho">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-no">01 — <span data-en="Specialty">Especialidad</span></span>
+        <h2 data-en="Zoho CRM, shaped around your process">Zoho CRM, a la medida de tu proceso</h2>
+        <p class="lead" data-en="I configure and extend Zoho CRM so your sales and operations run on rails: less manual work, consistent follow-up and contracts signed without paper.">Configuro y extiendo Zoho CRM para que tu proceso comercial y operativo corra sobre rieles: menos carga manual, seguimiento consistente y contratos firmados sin papel.</p>
+      </div>
+
+      <dl class="spec">
+        <div class="spec-row reveal">
+          <dt>Blueprints</dt>
+          <dd data-en="Stages, transitions and validations that enforce your process — from lead capture to operations and closing.">Etapas, transiciones y validaciones que obligan a seguir tu proceso — desde la captación hasta la operación y el cierre.</dd>
+        </div>
+        <div class="spec-row reveal">
+          <dt data-en="Deluge functions">Funciones en Deluge</dt>
+          <dd data-en="Custom business logic: calculations, validations, record updates and automation between modules.">Lógica de negocio a medida: cálculos, validaciones, actualización de registros y automatización entre módulos.</dd>
+        </div>
+        <div class="spec-row reveal">
+          <dt data-en="Modules &amp; business rules">Módulos y reglas de negocio</dt>
+          <dd data-en="Technical configuration of modules, fields, workflows and rules adapted to how your business sells and operates.">Configuración técnica de módulos, campos, workflows y reglas adaptadas a cómo vende y opera tu negocio.</dd>
+        </div>
+        <div class="spec-row reveal">
+          <dt data-en="API &amp; webhook integrations">Integraciones API y webhooks</dt>
+          <dd data-en="I connect Zoho with external systems through REST APIs and webhooks, exchanging JSON in both directions.">Conecto Zoho con sistemas externos mediante APIs REST y webhooks, intercambiando JSON en ambos sentidos.</dd>
+        </div>
+        <div class="spec-row reveal">
+          <dt data-en="E-signature with Zoho Sign">Firma digital con Zoho Sign</dt>
+          <dd data-en="Contracts generated and signed digitally inside the CRM flow — no paper, no back-and-forth.">Contratos generados y firmados digitalmente dentro del flujo del CRM — sin papel ni idas y vueltas.</dd>
+        </div>
+        <div class="spec-row reveal">
+          <dt data-en="Documents &amp; sync">Documentos y sincronización</dt>
+          <dd data-en="Documentation synced with Dropbox so every file stays organized and accessible from the CRM record.">Documentación sincronizada con Dropbox para que cada expediente quede ordenado y accesible desde el registro del CRM.</dd>
+        </div>
+      </dl>
+
+      <div class="callout reveal">
+        <div>
+          <h3 data-en="Already have Zoho in place?">¿Ya tenés Zoho implementado?</h3>
+          <p data-en="I review, debug and improve existing implementations — and I'm currently working as Zoho Expert + Full Stack Developer on a React / Next.js / NestJS project through Upwork.">Reviso, depuro y mejoro implementaciones existentes — y hoy trabajo como Zoho Expert + Full Stack Developer en un proyecto React / Next.js / NestJS vía Upwork.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-solid" href="#proyectos"><span data-en="See the case study">Ver caso destacado</span> <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-line" href="#contacto" data-en="Talk about your CRM">Hablemos de tu CRM</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 SOBRE MÍ -->
+  <section class="sec" id="sobre-mi">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-no">02 — <span data-en="About me">Sobre mí</span></span>
+        <h2 data-en="Business logic first. Code second.">Primero la lógica de negocio. Después el código.</h2>
+      </div>
+      <div class="about">
+        <div class="about-copy reveal">
+          <p data-en="I'm a <strong>Full Stack developer with 2+ years</strong> building real products, specialized in the <strong>Zoho ecosystem</strong> (CRM, Deluge, Sign) and modern web development with JavaScript, React and Node.js.">
+            Soy <strong>desarrollador Full Stack con más de 2 años</strong> construyendo productos reales, especializado en el <strong>ecosistema Zoho</strong> (CRM, Deluge, Sign) y en desarrollo web moderno con JavaScript, React y Node.js.
+          </p>
+          <p data-en="I combine a full-stack view with deep knowledge of Zoho CRM, so I can understand a business requirement and carry it all the way: from backend logic to the automation inside the CRM.">
+            Combino la mirada full stack con el conocimiento profundo de Zoho CRM: entiendo un requerimiento de negocio y lo llevo de punta a punta, desde la lógica backend hasta la automatización dentro del CRM.
+          </p>
+          <p data-en="I run every project myself — discovery, proposal, development, delivery and support — and I keep solutions <strong>simple and effective</strong> for complex problems.">
+            Lidero cada proyecto yo mismo — relevamiento, propuesta, desarrollo, entrega y soporte — y mantengo las soluciones <strong>simples y eficaces</strong> para problemas complejos.
+          </p>
+        </div>
+        <div class="principles reveal">
+          <div class="principle">
+            <span class="k">A</span>
+            <div><h3 data-en="Direct contact">Trato directo</h3><p data-en="You talk to the person who builds it. No sales layer, no middlemen.">Hablás con quien lo construye. Sin vendedores ni intermediarios.</p></div>
+          </div>
+          <div class="principle">
+            <span class="k">B</span>
+            <div><h3 data-en="Simple on purpose">Simple a propósito</h3><p data-en="Fast, secure tools that replace spreadsheets — designed around how you actually work.">Herramientas rápidas y seguras que reemplazan planillas, pensadas para cómo trabajás vos.</p></div>
+          </div>
+          <div class="principle">
+            <span class="k">C</span>
+            <div><h3 data-en="Delivered and supported">Entregado y con soporte</h3><p data-en="Clear scope and timeline up front. Working software at the end, and support after.">Alcance y tiempos claros desde el inicio. Funcionando al final, y soporte después.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 SERVICIOS -->
+  <section class="sec" id="servicios">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-no">03 — <span data-en="What I do">Qué hago</span></span>
+        <h2 data-en="Four ways I can help">Cuatro formas en las que puedo ayudarte</h2>
+      </div>
+      <div class="svc-grid">
+        <article class="svc reveal">
+          <span class="num">01</span>
+          <h3 data-en="Zoho CRM &amp; Deluge">Zoho CRM &amp; Deluge</h3>
+          <p data-en="Blueprints, custom functions, business rules, API/webhook integrations and digital signing with Zoho Sign.">Blueprints, funciones personalizadas, reglas de negocio, integraciones por API/webhooks y firma digital con Zoho Sign.</p>
+        </article>
+        <article class="svc reveal">
+          <span class="num">02</span>
+          <h3 data-en="Web full stack">Web full stack</h3>
+          <p data-en="Landing pages, institutional sites, catalogs and e-commerce. Responsive, fast and SEO-ready, with React, Next.js and Node.">Landings, institucionales, catálogos y e-commerce. Responsive, rápidas y listas para SEO, con React, Next.js y Node.</p>
+        </article>
+        <article class="svc reveal">
+          <span class="num">03</span>
+          <h3 data-en="Custom systems">Sistemas a medida</h3>
+          <p data-en="Desktop and mobile apps for clients, stock and appointments. Offline-capable, with daily cloud backups.">Apps de escritorio y móviles para clientes, stock y turnos. Funcionan sin conexión, con backups diarios en la nube.</p>
+        </article>
+        <article class="svc reveal">
+          <span class="num">04</span>
+          <h3 data-en="AI automation">Automatización con IA</h3>
+          <p data-en="WhatsApp chatbots for customer support, automatic appointment booking and instant replies.">Chatbots de WhatsApp para atención al cliente, agendamiento automático de turnos y respuestas al instante.</p>
+        </article>
+      </div>
+
+      <div class="steps reveal">
+        <h3 data-en="How we work together">Cómo trabajamos juntos</h3>
+        <ol>
+          <li>
+            <b data-en="Intro call">Charla inicial</b>
+            <span data-en="You tell me what you need and how your business works. I tell you honestly whether I can help.">Me contás qué necesitás y cómo funciona tu negocio. Te digo con honestidad si puedo ayudarte.</span>
+          </li>
+          <li>
+            <b data-en="Tailored proposal">Propuesta a medida</b>
+            <span data-en="A clear quote with defined scope and timeline. No fine print, no hidden costs.">Presupuesto claro, con alcance y tiempos definidos. Sin letra chica ni costos ocultos.</span>
+          </li>
+          <li>
+            <b data-en="Build, delivery &amp; support">Desarrollo, entrega y soporte</b>
+            <span data-en="I build while showing you real progress. At the end everything works, and I stay around for whatever you need next.">Construyo mostrándote avances reales. Al final queda todo funcionando, y sigo disponible para lo que necesites.</span>
+          </li>
+        </ol>
+      </div>
+
+      <div class="subnote reveal">
+        <span class="lbl" data-en="Subcontracting">Subcontratación</span>
+        <p data-en="A lot of my work is subcontracted: I join projects led by whoever owns the client relationship, so it doesn't always carry my name. If you need a Zoho developer for your team, get in touch.">Mucho de mi trabajo es subcontratado: me sumo a proyectos de quien tiene la relación con el cliente, por eso no siempre figura a mi nombre. Si necesitás un desarrollador Zoho para tu equipo, escribime.</p>
+        <a class="btn btn-line" href="#contacto" data-en="Let's talk">Hablemos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 PROYECTOS -->
+  <section class="sec" id="proyectos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-no">04 — <span data-en="Selected work">Trabajo seleccionado</span></span>
+        <h2 data-en="Real projects for real businesses">Proyectos reales para negocios reales</h2>
+        <p class="lead" data-en="A lot of my work is subcontracted, so it doesn't always carry my name and some client names are private. I describe what I built and how it works.">Mucho de mi trabajo es subcontratado, así que no siempre figura a mi nombre y algunos clientes son privados. Cuento qué construí y cómo funciona.</p>
+      </div>
+
+      <h3 class="group-title reveal"><span class="tagline">Zoho</span><span data-en="Case study">Caso de estudio</span></h3>
+
+      <!-- destacado: Zoho -->
+      <article class="featured reveal">
+        <div class="body">
+          <div class="case-no">Nº 01 · Zoho CRM</div>
+          <h3 data-en="Zoho CRM automation for a pharmacy brokerage">Automatización de Zoho CRM para un bróker de farmacias</h3>
+          <p data-en="Designed Blueprints for lead capture and operations, wrote Deluge functions, added digital contract signing with Zoho Sign and synced documentation with Dropbox — digitizing the whole commercial and notarial process.">
+            Diseñé Blueprints para captación y operaciones, escribí funciones en Deluge, sumé firma digital de contratos con Zoho Sign y sincronicé la documentación con Dropbox — digitalizando todo el proceso comercial y notarial.
+          </p>
+          <div class="cap" data-en="Platforms delivered">Plataformas entregadas</div>
+          <div class="chips"><span class="chip">Zoho CRM</span><span class="chip">Deluge</span><span class="chip">Blueprints</span><span class="chip">Zoho Sign</span><span class="chip">Dropbox</span><span class="chip">API / Webhooks</span></div>
+          <details class="more">
+            <summary data-en="Read the full case">Ver el caso completo</summary>
+            <h4 data-en="The challenge">El desafío</h4>
+            <p data-en="A pharmacy-brokerage business needed to organize and digitize its commercial and notarial process inside its CRM.">Un bróker de compraventa de farmacias necesitaba ordenar y digitalizar su proceso comercial y notarial dentro del CRM.</p>
+            <h4 data-en="What I built">Lo que construí</h4>
+            <ul>
+              <li data-en="<b>Blueprints</b> for lead capture and operations: each deal moves through defined stages with its own rules."><b>Blueprints</b> para captación y operaciones: cada operación avanza por etapas definidas, con sus reglas.</li>
+              <li data-en="<b>Custom Deluge functions</b> for the business's own logic."><b>Funciones en Deluge</b> a medida para la lógica propia del negocio.</li>
+              <li data-en="<b>Digital contract signing</b> with Zoho Sign, inside the CRM flow."><b>Firma digital de contratos</b> con Zoho Sign, dentro del flujo del CRM.</li>
+              <li data-en="<b>Document sync</b> with Dropbox, reachable from each CRM record."><b>Sincronización de documentos</b> con Dropbox, accesibles desde cada registro del CRM.</li>
+            </ul>
+            <h4 data-en="Outcome">Resultado</h4>
+            <p data-en="The commercial and notarial process now runs digitally inside Zoho CRM, from lead capture to signed contract.">El proceso comercial y notarial pasó a funcionar de forma digital dentro de Zoho CRM, desde la captación hasta el contrato firmado.</p>
+            <p class="fine" data-en="Client name kept private for confidentiality.">Nombre del cliente reservado por confidencialidad.</p>
+          </details>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="art-cap" data-en="how it flows">cómo fluye</div>
+          <ol class="chain">
+            <li>Lead <small>Zoho CRM</small></li>
+            <li>Blueprint <small data-en="stages &amp; rules">etapas y reglas</small></li>
+            <li>Deluge <small data-en="custom logic">lógica propia</small></li>
+            <li>Zoho Sign <small data-en="e-signature">firma digital</small></li>
+            <li>Dropbox <small data-en="doc sync">sync de docs</small></li>
+          </ol>
+        </div>
+      </article>
+
+      <h3 class="group-title reveal"><span class="tagline">Full Stack</span><span data-en="Custom software">Software a medida</span></h3>
+
+      <div class="cases">
+
+        <article class="case reveal">
+          <div>
+            <div class="case-no">Nº 02 · <span data-en="Desktop app">App de escritorio</span></div>
+            <h3 data-en="Rental complex management">Gestión de complejo de alquileres</h3>
+            <p data-en="Units, tenants, monthly collections and payments, automatic rent increases and Word contracts. Works offline with a daily cloud backup.">Unidades, inquilinos, cobros y pagos mensuales, aumentos automáticos y contratos en Word. Funciona sin conexión con backup diario en la nube.</p>
+            <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Tauri · Rust</span><span class="chip">SQLite</span></div>
+            <details class="more">
+              <summary data-en="See details">Ver detalle</summary>
+              <ul>
+                <li data-en="Units and full tenant history: who lives in each one and who lived there before.">Unidades e historial completo de inquilinos: quién vive en cada una y quién vivió antes.</li>
+                <li data-en="Monthly collections per tenant (rent, utilities, tax and insurance), marked paid, pending or partial.">Cobros mensuales por inquilino (alquiler, servicios, impuesto y seguro), marcados como pagado, pendiente o parcial.</li>
+                <li data-en="Administrator payments by category and a monthly income/expense summary.">Pagos del administrador por categoría y resumen mensual de ingresos y egresos.</li>
+                <li data-en="Rent increases with history and the estimated date of the next one.">Aumentos de alquiler con historial y fecha estimada del próximo.</li>
+                <li data-en="Word contract generated automatically, with the amount written out in words.">Contrato en Word generado automáticamente, con el monto escrito en letras.</li>
+                <li data-en="Works without internet: local database with a daily cloud backup.">Funciona sin internet: base de datos local con backup diario en la nube.</li>
+              </ul>
+            </details>
+          </div>
+          <div class="shot"><img src="https://briantecno.com/img/alquileres1-hero.webp" alt="Sistema de gestión de alquileres" data-en-alt="Rental management system" loading="lazy" onerror="this.remove()"></div>
+        </article>
+
+        <article class="case reveal">
+          <div>
+            <div class="case-no">Nº 03 · <span data-en="Desktop app · private">App de escritorio · privado</span></div>
+            <h3 data-en="Large-scale field data app">App de datos en terreno, gran escala</h3>
+            <p data-en="Private project: desktop application to record and manage field data. Offline-first, with interactive maps and geospatial processing.">Proyecto privado: aplicación de escritorio para registro y gestión de datos en terreno. Funciona sin conexión, con mapas interactivos y procesamiento geoespacial.</p>
+            <div class="chips"><span class="chip">Offline-first</span><span class="chip" data-en="Maps">Mapas</span><span class="chip" data-en="Geospatial">Geoespacial</span></div>
+            <details class="more">
+              <summary data-en="See details">Ver detalle</summary>
+              <ul>
+                <li data-en="Desktop application built to record and manage data collected in the field.">Aplicación de escritorio pensada para registrar y gestionar datos relevados en terreno.</li>
+                <li data-en="Offline-first: it keeps working without a connection.">Offline-first: sigue funcionando sin conexión.</li>
+                <li data-en="Interactive maps and geospatial processing.">Mapas interactivos y procesamiento geoespacial.</li>
+                <li data-en="Private, large-scale project: details are shared on request.">Proyecto privado de gran escala: los detalles se comparten a pedido.</li>
+              </ul>
+            </details>
+          </div>
+          <div class="shot"><img src="https://briantecno.com/img/RegistroFisico1.webp" alt="Aplicación de escritorio de gran escala" data-en-alt="Large-scale desktop application" loading="lazy" onerror="this.remove()"></div>
+        </article>
+
+        <article class="case reveal">
+          <div>
+            <div class="case-no">Nº 04 · <span data-en="In development">En desarrollo</span></div>
+            <h3 data-en="Tools &amp; hardware e-commerce">E-commerce de herramientas y ferretería</h3>
+            <p data-en="Imports from Asia: catalog by category and brand, cart, user accounts and payments (bank transfer, Mercado Pago). Running on staging.">Importación desde Asia: catálogo por categorías y marcas, carrito, cuentas de usuario y pagos (transferencia, Mercado Pago). Ya funciona en staging.</p>
+            <div class="chips"><span class="chip">Next.js</span><span class="chip">Supabase</span><span class="chip">Cloudflare</span><span class="chip">Mercado Pago</span></div>
+            <details class="more">
+              <summary data-en="See details">Ver detalle</summary>
+              <ul>
+                <li data-en="Catalog of tools, machinery and hardware by category and brand.">Catálogo de herramientas, maquinaria y ferretería por categorías y marcas.</li>
+                <li data-en="Shopping cart and customer accounts.">Carrito de compras y cuentas de usuario.</li>
+                <li data-en="Payments by bank transfer and Mercado Pago.">Pagos por transferencia bancaria y Mercado Pago.</li>
+                <li data-en="Built with Next.js and Supabase, running on Cloudflare.">Hecho con Next.js y Supabase, corriendo en Cloudflare.</li>
+                <li data-en="Still under construction; already working in a staging environment.">Todavía en construcción; ya funciona en un ambiente de staging.</li>
+              </ul>
+            </details>
+          </div>
+          <div class="shot"><img src="https://briantecno.com/img/puenteasia-hero.webp" alt="E-commerce de herramientas y ferretería" data-en-alt="Tools and hardware e-commerce" loading="lazy" onerror="this.remove()"></div>
+        </article>
+
+        <article class="case reveal">
+          <div>
+            <div class="case-no">Nº 05 · Web</div>
+            <h3 data-en="Cafe menu with built-in cart">Menú de cafetería con carrito</h3>
+            <p data-en="Catalog by category, online ordering and checkout. Fast, responsive and ready to sell.">Catálogo por categorías, pedido online y checkout. Rápida, responsive y lista para vender.</p>
+            <div class="chips"><span class="chip">E-commerce</span><span class="chip">Responsive</span><span class="chip">Checkout</span></div>
+            <a class="link-out" href="https://briantecno.com/#proyectos" target="_blank" rel="noopener"><span data-en="More on briantecno.com">Más en briantecno.com</span> <svg><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="shot"><img src="https://briantecno.com/img/web-menu-hero.webp" alt="Web de menú con carrito para una cafetería" data-en-alt="Cafe menu website with shopping cart" loading="lazy" onerror="this.remove()"></div>
+        </article>
+
+        <article class="case reveal">
+          <div>
+            <div class="case-no">Nº 06 · <span data-en="AI automation">Automatización IA</span></div>
+            <h3 data-en="WhatsApp chatbots with AI">Chatbots de WhatsApp con IA</h3>
+            <p data-en="Customer support, automatic appointment booking and instant answers — so the business keeps responding even when nobody is at the desk.">Atención al cliente, agendamiento automático de turnos y respuestas al instante — para que el negocio siga respondiendo aunque no haya nadie en el mostrador.</p>
+            <div class="chips"><span class="chip" data-en="Generative AI">IA generativa</span><span class="chip">WhatsApp</span><span class="chip" data-en="Automation">Automatización</span></div>
+          </div>
+          <div class="shot">
+            <div class="chat" aria-hidden="true">
+              <div class="bubble in" data-en="Hi! Do you have an appointment free on Friday?">¡Hola! ¿Tienen turno libre el viernes?</div>
+              <div class="bubble out" data-en="Yes — Friday 10:30 or 16:00. Which one works for you?">Sí — viernes 10:30 o 16:00. ¿Cuál te sirve?</div>
+              <div class="bubble in" data-en="10:30, please.">El de las 10:30.</div>
+              <div class="bubble out" data-en="Booked ✓ You'll get a reminder the day before.">Agendado ✓ Te llega un recordatorio el día anterior.</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="callout cta-after reveal">
+        <div>
+          <h3 data-en="Does your CRM need something like this?">¿Tu CRM necesita algo parecido?</h3>
+          <p data-en="Tell me how you sell and operate today. I'll reply honestly whether I can help, and with a clear quote.">Contame cómo vendés y operás hoy. Te respondo con honestidad si puedo ayudarte, y con un presupuesto claro.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-solid" href="#contacto"><span data-en="Tell me your case">Contame tu caso</span> <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-line" href="https://wa.me/5492665039020?text=Hola%20Brian%2C%20vi%20tu%20portfolio" target="_blank" rel="noopener" data-en="WhatsApp me">Escribime por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 STACK -->
+  <section class="sec" id="stack">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-no">05 — Stack</span>
+        <h2 data-en="Tools I work with">Herramientas con las que trabajo</h2>
+      </div>
+      <div class="stack">
+        <div class="stack-row hot reveal"><h3>Zoho</h3><div class="chips"><span class="chip">Zoho CRM</span><span class="chip">Deluge</span><span class="chip">Blueprints</span><span class="chip">Zoho Sign</span><span class="chip">APIs &amp; Webhooks</span></div></div>
+        <div class="stack-row reveal"><h3>Front-end</h3><div class="chips"><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">HTML5 · CSS3 · Sass</span><span class="chip">Bootstrap</span></div></div>
+        <div class="stack-row reveal"><h3 data-en="Back-end &amp; data">Back-end y datos</h3><div class="chips"><span class="chip">Node.js</span><span class="chip">NestJS</span><span class="chip">SQLite</span><span class="chip">Supabase</span><span class="chip">REST · JSON</span></div></div>
+        <div class="stack-row reveal"><h3 data-en="Tools &amp; more">Herramientas y más</h3><div class="chips"><span class="chip">Git · GitHub</span><span class="chip">Cloudflare</span><span class="chip" data-en="Generative AI">IA generativa</span><span class="chip">Rust</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 EXPERIENCIA -->
+  <section class="sec" id="experiencia">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-no">06 — <span data-en="Experience">Experiencia</span></span>
+        <h2 data-en="Where I've been building">Dónde vengo construyendo</h2>
+      </div>
+      <div class="ledger">
+
+        <article class="entry current reveal">
+          <div class="when" data-en="May 2024 — present">Mayo 2024 — presente</div>
+          <div>
+            <h3 data-en="Full Stack Developer">Desarrollador Full Stack</h3>
+            <div class="org">BrianTecno · Freelance · San Luis, Argentina</div>
+            <ul>
+              <li data-en="Professional websites (landing, institutional, catalogs): responsive and SEO-optimized.">Páginas web profesionales (landing, institucionales y catálogos): responsive y optimizadas para SEO.</li>
+              <li data-en="Custom desktop and mobile apps (Android, iOS, desktop) for client, stock and appointment management.">Apps de escritorio y móviles a medida (Android, iOS y escritorio) para gestión de clientes, stock y turnos.</li>
+              <li data-en="Systems that replace spreadsheets: faster, safer, offline-capable, with cloud backups.">Sistemas que reemplazan planillas: más rápidos y seguros, con modo offline y backups en la nube.</li>
+              <li data-en="AI automations: WhatsApp chatbots for support and appointment booking.">Automatizaciones con IA: chatbots de WhatsApp para atención y agendamiento de turnos.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="entry current reveal">
+          <div class="when" data-en="Aug 2023 — present">Agosto 2023 — presente</div>
+          <div>
+            <h3 data-en="Zoho CRM &amp; Deluge Developer">Desarrollador Zoho CRM &amp; Deluge</h3>
+            <div class="org">Zoho · <span data-en="Subcontracted developer · remote projects">Desarrollador subcontratado · proyectos remotos</span></div>
+            <ul>
+              <li data-en="Custom functions and business logic with Deluge.">Funciones personalizadas y lógica de negocio con Deluge.</li>
+              <li data-en="Technical configuration of modules and business rules in Zoho CRM.">Configuración técnica de módulos y reglas de negocio en Zoho CRM.</li>
+              <li data-en="Integrations through REST APIs and webhooks.">Integraciones mediante APIs REST y webhooks.</li>
+              <li data-en="Improvements and fixes to existing implementations.">Mejoras y ajustes sobre implementaciones existentes.</li>
+            </ul>
+            <div class="note" data-en="<b>Current project:</b> Zoho Expert + Full Stack Developer (React / Next.js / NestJS) — through Upwork, since January 2026."><b>Proyecto actual:</b> Zoho Expert + Full Stack Developer (React / Next.js / NestJS) — vía Upwork, desde enero de 2026.</div>
+          </div>
+        </article>
+
+        <article class="entry reveal">
+          <div class="when" data-en="Jan 2023 — Feb 2025">Ene 2023 — Feb 2025</div>
+          <div>
+            <h3 data-en="Full Stack Web Development">Desarrollo Web Full Stack</h3>
+            <div class="org">Coderhouse</div>
+          </div>
+        </article>
+
+        <article class="entry reveal">
+          <div class="when">2019</div>
+          <div>
+            <h3 data-en="High school diploma — Economics &amp; Administration">Bachiller en Economía y Administración</h3>
+            <p style="margin:0;color:var(--muted)" data-en="The business background behind how I read a process before automating it.">La base de negocio con la que leo un proceso antes de automatizarlo.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 CONTACTO -->
+  <section class="sec" id="contacto">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-no">07 — <span data-en="Contact">Contacto</span></span>
+        <h2 data-en="Got a process that still lives in spreadsheets?">¿Tenés un proceso que todavía vive en planillas?</h2>
+        <p class="lead" data-en="Tell me what you need. I'll reply honestly whether I can help, and give you a clear quote — no fine print.">Contame qué necesitás. Te respondo con honestidad si puedo ayudarte, y con un presupuesto claro — sin letra chica.</p>
+      </div>
+      <div class="contact-list reveal">
+        <a class="c-row" href="mailto:info@briantecno.com"><small>Email</small><span>info@briantecno.com</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="c-row" href="https://wa.me/5492665039020?text=Hola%20Brian%2C%20vi%20tu%20portfolio" target="_blank" rel="noopener"><small>WhatsApp</small><span data-en="Message me">Escribime</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="c-row" href="https://www.linkedin.com/in/brian-galvez-b92940252" target="_blank" rel="noopener"><small>LinkedIn</small><span>/in/brian-galvez</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="c-row" href="https://www.upwork.com/freelancers/~0158a81fd1413a020d" target="_blank" rel="noopener"><small>Upwork</small><span>Brian G.</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="c-row" href="https://briantecno.com" target="_blank" rel="noopener"><small data-en="Studio">Estudio</small><span>briantecno.com</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="c-row" href="https://instagram.com/briantecno" target="_blank" rel="noopener"><small>Instagram</small><span>@briantecno</span><svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <span>© 2026 Brian Galvez · San Luis, Argentina</span>
+    <span data-en="Built with HTML, CSS &amp; vanilla JS">Hecho con HTML, CSS y JS puro</span>
+  </div>
+</footer>
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
